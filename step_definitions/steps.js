@@ -8,7 +8,7 @@ const { I, HomePage, SignInPage, TwoStepPage, ForgotPasswordPage, CaptchaPage, A
 
 Given('the user is on https://www.ebay.com/', () => {
   // Buka beranda eBay via Page Object
-  HomePage.open(); // I.amOnPage('/') di dalam HomePage.open()
+  HomePage.open(); 
 });
 
 Given('the user is on the eBay Sign in page', () => {

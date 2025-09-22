@@ -20,14 +20,14 @@ exports.config = {
   },
   include: {
     I: path.resolve(rootDir, "./steps_file.js"),
-    HomePage: './pages/HomePage.js',
-    SignInPage: './pages/SignInPage.js',
-    TwoStepPage: './pages/TwoStepPage.js',
-    ForgotPasswordPage: './pages/ForgotPasswordPage.js',
-    CaptchaPage: './pages/CaptchaPage.js',
-    AccountPage: './pages/AccountPage.js',
-    GoogleAuthPage: './pages/GoogleAuthPage.js',
-    SecurityNoticePage: './pages/SecurityNoticePage.js'
+    HomePage: path.resolve(rootDir,'./pages/home_page.js'),
+    SignInPage: path.resolve(rootDir,'./pages/sign_in_page.js'),
+    TwoStepPage: path.resolve(rootDir,'./pages/two_step_page.js'),
+    ForgotPasswordPage: path.resolve(rootDir,'./pages/forgot_password_page.js'),
+    CaptchaPage: path.resolve(rootDir,'./pages/captcha_page.js'),
+    AccountPage: path.resolve(rootDir, './pages/account_page.js'),
+    GoogleAuthPage: path.resolve(rootDir,'./pages/google_auth_page.js'),
+    SecurityNoticePage: path.resolve(rootDir,'./pages/security_notice_page.js')
   },
   mocha: {
     reporterOptions: {
