@@ -4,6 +4,9 @@ const fs = require('fs');
 const glob = require('glob');
 const rootDir = path.resolve(__dirname);
 
+const filterFiles = files =>
+  files.filter(f => fs.existsSync(f) && fs.lstatSync(f).isFile());
+
 const features = filterFiles(glob.sync(path.resolve(rootDir, './features/**/*.feature')));
 const steps = filterFiles(glob.sync(path.resolve(rootDir, './step_definitions/**/*.js')));
 
@@ -27,7 +30,12 @@ exports.config = {
     CaptchaPage: path.resolve(rootDir,'./pages/captcha_page.js'),
     AccountPage: path.resolve(rootDir, './pages/account_page.js'),
     GoogleAuthPage: path.resolve(rootDir,'./pages/google_auth_page.js'),
-    SecurityNoticePage: path.resolve(rootDir,'./pages/security_notice_page.js')
+    SecurityNoticePage: path.resolve(rootDir,'./pages/security_notice_page.js'),
+    SearchPage: path.resolve(rootDir,'./pages/SearchPage.js'),
+    ResultsPage: path.resolve(rootDir,'./pages/ResultsPage.js'),
+    FiltersPanel: path.resolve(rootDir,'./pages/FiltersPanel.js'),
+    SortMenu: path.resolve(rootDir,'./pages/SortMenu.js'),
+    Pagination: path.resolve(rootDir,'./pages/Pagination.js'),
   },
   mocha: {
     reporterOptions: {
@@ -74,7 +82,7 @@ exports.config = {
     pauseOnFail: {},
     autoDelay: { enabled: true },
     allure: {
-      enabled: true,
+      enabled: false,
       require: 'allure-codeceptjs',
       outputDir: path.resolve(__dirname, './output/allure-results'),
     },
