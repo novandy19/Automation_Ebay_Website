@@ -1,3 +1,4 @@
+@login_test
 Feature: eBay Login
 
   Scenario: 01 Successful login with valid username and password

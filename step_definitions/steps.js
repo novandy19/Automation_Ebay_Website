@@ -1,14 +1,31 @@
 // step_definitions/steps.js
 /* eslint-disable no-undef */
-const { I, HomePage, SignInPage, TwoStepPage, ForgotPasswordPage, CaptchaPage, AccountPage, GoogleAuthPage, SecurityNoticePage } = inject();
+const { I, HomePage, SignInPage, TwoStepPage, ForgotPasswordPage, CaptchaPage, AccountPage, GoogleAuthPage, SecurityNoticePage, SearchPage,
+    ResultsPage,
+    FiltersPanel,
+    SortMenu,
+    Pagination, } = inject();
+
+let baselineTitlesPage1 = [];
+
+// ------------------------------
+// BACKGROUND steps
+// ------------------------------
+When('the user focuses on the site search box', () => {
+    SearchPage.focusSearchBox();
+  });
+  
+  Then('the site search box is visible', () => {
+    SearchPage.expectSearchBoxVisible();
+  });
+
 
 // --------------------------------------
 // GIVEN
 // --------------------------------------
 
-Given('the user is on https://www.ebay.com/', () => {
-  // Buka beranda eBay via Page Object
-  HomePage.open(); 
+Given('the user is on ebay page', () => {
+    HomePage.open(); // I.amOnPage('/') inside
 });
 
 Given('the user is on the eBay Sign in page', () => {
@@ -40,6 +57,23 @@ Given('the user has cookies disabled in the browser', async () => {
 // --------------------------------------
 // WHEN
 // --------------------------------------
+
+When('the user opens the category dropdown', () => {
+    SearchPage.openCategoryDropdown();
+  });
+  
+  When('the user selects {string}', (label) => {
+    SearchPage.selectCategoryByLabel(label);
+  });
+  
+
+When('the user types {string} in the site search box', (kw) => {
+    SearchPage.typeKeyword(kw);
+  });
+  
+  When('the user submits the site search', () => {
+    SearchPage.submitSearch();
+  });
 
 When('the user opens the Sign in page', () => {
   HomePage.goToSignIn();
@@ -216,10 +250,107 @@ When('the user attempts to sign in on eBay', () => {
   SignInPage.submitPassword();
 });
 
+When('the user selects the suggestion {string}', (text) => {
+    SearchPage.selectAutosuggestOption(text);
+  });
+
+When('the user sets minimum price to {string}', (min) => {
+FiltersPanel.setMinPrice(min);
+});
+
+When('the user sets maximum price to {string}', (max) => {
+FiltersPanel.setMaxPrice(max);
+FiltersPanel.applyPrice();
+});
+
+When('the user opens the sort dropdown', () => {
+    SortMenu.openSort();
+  });
+  
+When('the user chooses "Price + Shipping: lowest first"', () => {
+    SortMenu.chooseLowestPriceShipping();
+});
+
+When('the user applies filter "Condition: New"', () => {
+    FiltersPanel.applyConditionNew();
+  });
+  
+When('the user applies filter "Buy It Now"', () => {
+    FiltersPanel.applyBuyItNow();
+  });
+
+When('the user goes to results page {string}', async (pageNumber) => {
+    // If we are navigating to page 2, capture page-1 titles as baseline first.
+    if (String(pageNumber).trim() === '2') {
+      baselineTitlesPage1 = await Pagination.grabTitlesOnPage(15);
+    }
+    Pagination.goToPage(Number(pageNumber));
+  });
+
+When('the user chooses Save this search', () => {
+    ResultsPage.clickSaveThisSearch();
+});
+  
 
 // --------------------------------------
 // THEN
 // --------------------------------------
+
+Then('a sign in prompt appears', () => {
+    ResultsPage.expectSignInPrompt();
+  });
+
+Then('the results page indicator shows page {string}', (pageNumber) => {
+    ResultsPage.expectOnPage(pageNumber);
+  });
+  
+Then('at least one listing on page "2" differs from page "1"', async () => {
+    const titlesOnPage2 = await Pagination.grabTitlesOnPage(15);
+    const isDifferent = titlesOnPage2.some((t) => !baselineTitlesPage1.includes(t));
+    if (!isDifferent) {
+      throw new Error('No difference detected between page 1 and page 2 listings');
+    }
+  });
+
+Then('the results page shows a zero results message', () => {
+    ResultsPage.expectZeroResults();
+});
+
+Then('a suggestion block offers a corrected query', () => {
+    ResultsPage.expectSuggestionShown();
+});
+
+Then('each visible result shows a Buy It Now action', () => {
+    ResultsPage.expectBuyItNowVisibleOnEach();
+  });
+
+Then('each visible result shows condition New', () => {
+    ResultsPage.expectConditionNew();
+  });
+
+Then('the first result has a total cost less than or equal to the second result', async () => {
+    const first = await ResultsPage.grabTotalCostOfIndex(1);
+    const second = await ResultsPage.grabTotalCostOfIndex(2);
+    if (!(first <= second)) {
+      throw new Error(`Sorting check failed: first=${first} second=${second}`);
+    }
+  });
+
+Then('each visible result shows a price within {string} to {string}', (min, max) => {
+    ResultsPage.expectEachResultPriceWithin(min, max);
+  });
+
+Then('the results page header shows {string}', (label) => {
+    ResultsPage.expectHeaderShowsCategory(label);
+  });
+  
+Then('each result shows a breadcrumb that includes {string}', (label) => {
+ResultsPage.expectHeaderShowsCategory(label);
+});
+
+Then('the results page shows listings related to {string}', (kw) => {
+    ResultsPage.expectResultsRelatedTo(kw);
+  });
 
 Then('the user sees the account home page', () => {
   AccountPage.expectSignedIn();

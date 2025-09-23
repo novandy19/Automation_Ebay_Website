@@ -10,6 +10,11 @@ type CaptchaPage = typeof import('./pages/captcha_page.js');
 type AccountPage = typeof import('./pages/account_page.js');
 type GoogleAuthPage = typeof import('./pages/google_auth_page.js');
 type SecurityNoticePage = typeof import('./pages/security_notice_page.js');
+type SearchPage = typeof import('./pages/search_page.js');
+type ResultsPage = typeof import('./pages/result_page.js');
+type FiltersPanel = typeof import('./pages/filter_panel.js');
+type SortMenu = typeof import('./pages/sort_menu.js');
+type Pagination = typeof import('./pages/pagination.js');
 
 
 // import for modul
@@ -19,7 +24,6 @@ declare namespace CodeceptJS {
   interface SupportObject { I: I,
      current: any,
     // Web Config
-    // loginCrmlPage:loginCrmlPage,
     HomePage:HomePage,
     SignInPage :SignInPage,
     TwoStepPage:TwoStepPage,
@@ -27,7 +31,12 @@ declare namespace CodeceptJS {
     CaptchaPage:CaptchaPage,
     AccountPage:AccountPage,
     GoogleAuthPage:GoogleAuthPage,
-    SecurityNoticePage:SecurityNoticePage
+    SecurityNoticePage:SecurityNoticePage,
+    SearchPage:SearchPage,
+    ResultsPage:ResultsPage,
+    FiltersPanel:FiltersPanel,
+    SortMenu:SortMenu,
+    Pagination:Pagination
    
 
     }
